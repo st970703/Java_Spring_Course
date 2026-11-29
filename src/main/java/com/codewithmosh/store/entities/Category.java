@@ -32,4 +32,8 @@ public class Category {
     public Category(byte id) {
         this.id = id;
     }
+
+    public static class Message {
+
+    }
 }
