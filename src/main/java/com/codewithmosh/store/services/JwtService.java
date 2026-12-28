@@ -1,5 +1,6 @@
 package com.codewithmosh.store.services;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -21,5 +22,20 @@ public class JwtService {
         .expiration(new Date(System.currentTimeMillis() + 1000*tokenExpiration))
         .signWith(Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret)))
         .compact();
+    }
+
+    public boolean validateToken(String token) {
+        try {
+            var claims = Jwts.parser()
+            .verifyWith(Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret)))
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+
+            return claims.getExpiration().after(new Date());
+        }
+        catch (JwtException ex) {
+            return false;
+        }
     }
 }
