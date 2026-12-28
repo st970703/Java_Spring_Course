@@ -8,6 +8,8 @@ import com.codewithmosh.store.repositories.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,7 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class UserControllerTests {
     private final UserRepository repository = mock(UserRepository.class, withSettings().mockMaker(PROXY));
-    private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new UserController(repository, Mappers.getMapper(UserMapper.class))).build();
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final MockMvc mvc = MockMvcBuilders.standaloneSetup(
+            new UserController(repository, Mappers.getMapper(UserMapper.class), passwordEncoder)
+    ).build();
 
     @Test
     void getsUserByIdUnderUsersPath() throws Exception {

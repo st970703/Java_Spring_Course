@@ -1,0 +1,2 @@
+ALTER TABLE cart_items
+    MODIFY COLUMN cart_id BINARY(16) NOT NULL;

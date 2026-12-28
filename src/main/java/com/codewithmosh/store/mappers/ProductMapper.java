@@ -11,6 +11,7 @@ public interface ProductMapper {
     @Mapping(target = "categoryId", source = "category.id")
     ProductDto toDto(Product product);
 
+    @Mapping(target = "category", ignore = true)
     Product toEntity(ProductDto productDto);
 
     @Mapping(target = "id", ignore = true)
