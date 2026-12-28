@@ -1,6 +1,7 @@
 package com.codewithmosh.store.services;
 
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class JwtService {
         .subject(email)
         .issuedAt(new Date())
         .expiration(new Date(System.currentTimeMillis() + 1000*tokenExpiration))
-        .signWith(Keys.hmacShaKeyFor("secret".getBytes()))
+        .signWith(Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret)))
         .compact();
     }
 }
