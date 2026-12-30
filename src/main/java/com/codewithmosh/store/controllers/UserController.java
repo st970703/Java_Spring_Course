@@ -1,4 +1,5 @@
 package com.codewithmosh.store.controllers;
+import com.codewithmosh.store.entities.Role;
 import jakarta.validation.Valid;
 
 import com.codewithmosh.store.dtos.ChangePasswordRequest;
@@ -68,6 +69,7 @@ public class UserController {
 
         var user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRole(Role.USER);
         userRepository.save(user);
 
         var userDto = userMapper.toDto(user);

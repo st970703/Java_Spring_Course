@@ -30,6 +30,7 @@
         <mapstruct.version>1.7.0.Beta2</mapstruct.version>
         <java.version>23</java.version>
         <lombok.version>1.18.48</lombok.version>
+        <flyway.version>13.15.0</flyway.version>
     </properties>
     <dependencies>
         <dependency>
@@ -68,10 +69,12 @@
         <dependency>
             <artifactId>flyway-core</artifactId>
             <groupId>org.flywaydb</groupId>
+            <version>${flyway.version}</version>
         </dependency>
         <dependency>
             <artifactId>flyway-mysql</artifactId>
             <groupId>org.flywaydb</groupId>
+            <version>${flyway.version}</version>
         </dependency>
         <dependency>
             <artifactId>lombok</artifactId>
@@ -152,6 +155,7 @@
             <plugin>
                 <groupId>org.flywaydb</groupId>
                 <artifactId>flyway-maven-plugin</artifactId>
+                <version>${flyway.version}</version>
                 <configuration>
                     <url>jdbc:mysql://localhost:3306/store_api?createDatabaseIfNotExist=true</url>
                     <user>root</user>
