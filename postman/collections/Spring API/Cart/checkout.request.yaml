@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/checkout
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+body:
+  type: json
+  content: |-
+    {
+        "cartId": "{{cartId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxMCIsImVtYWlsIjoidXNlcjFAZG9tYWluLmNvbSIsIm5hbWUiOiJVc2VyIDEiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTg3MTg5MzUsImV4cCI6MTc5ODcyNjEzNX0.S5f319eDdaH5TpZWFyKP4fm981gBbvP8muFHWyeL2GdcpKH8ueaCvcRhoDTE6-55jGRiH_qYReiYQ7-_fv8Kig
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.get("accessToken")
+    language: text/javascript
+order: 2000

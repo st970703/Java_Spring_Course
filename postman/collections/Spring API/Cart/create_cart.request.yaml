@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/carts
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+body:
+  type: json
+  content: |-
+    {
+        "cartId": "f34669e2-9fa6-4b1b-8d7e-8f71e79718db"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+scripts:
+  - type: afterResponse
+    code: |
+      var json = pm.response.json();
+      console.log(json.id)
+      pm.collectionVariables.set("cartId", json.id);
+    language: text/javascript
+order: 1000

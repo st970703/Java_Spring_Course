@@ -1,0 +1,33 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/carts/{{cartId}}/items
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "productId": 1
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      console.log(pm.collectionVariables.get("cartId"));
+      console.log(pm.collectionVariables.get("accessToken"));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 401", function () {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test("Response time is less than 200ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(200);
+      });
+    language: text/javascript
+settings:
+  disabledSystemHeaders: []
+order: 3000
