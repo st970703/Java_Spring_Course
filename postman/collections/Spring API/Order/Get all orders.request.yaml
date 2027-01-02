@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8080/orders
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+scripts:
+  - type: beforeRequest
+    code: console.log(pm.collectionVariables.get("accessToken"));
+    language: text/javascript
+order: 1000

@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:8080/auth/login
+url: http://localhost:8080/auth/me
 method: POST
 body:
   type: json
